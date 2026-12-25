@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SSM-3DRecon - Benas Vaičiulis</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8MSXBQBTN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q8MSXBQBTN', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+  </script>
+  <style>
+    .portfolio-detail .project-hero, .portfolio-detail .project-section { padding-inline: 1.5rem; }
+    .portfolio-detail .project-title { line-height: 1.18; margin: .5rem 0 .8rem; }
+    .portfolio-detail .project-section { padding-top: 1.55rem; padding-bottom: 1.55rem; }
+    .portfolio-detail .project-section + .project-section { border-top: 1px solid var(--line); }
+    .detail-back { display: inline-block; color: var(--muted); margin-bottom: 1.3rem; text-underline-offset: .2em; }
+    .detail-figure { margin: 0; max-width: 950px; }
+    .detail-figure img { max-height: 640px; border-radius: 14px; border: 1px solid var(--line); object-fit: contain; }
+    .detail-figure.is-mark img { width: 112px; height: 112px; padding: 22px; background: #f5f6f8; }
+    .detail-figure figcaption { margin-top: .65rem; color: var(--muted); font-size: .95rem; }
+    .detail-links a { color: var(--ink); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    .detail-media-gap { display: inline-block; border: 1px dashed var(--line); border-radius: 10px; padding: .7rem .9rem; }
+    @media (max-width: 640px) { .portfolio-detail .site-header .nav { padding-inline: .75rem; } .portfolio-detail .site-header .nav-links { gap: .65rem; } }
+  </style>
+</head>
+<body class="portfolio-detail">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../../about.html">Benas Vaičiulis</a>
+      <nav class="nav-links">
+        <a href="../../projects.html" class="active">Projects</a>
+        <a href="../../about.html">About</a>
+        <a href="../../contact.html" class="btn-primary">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+  <div class="container project-hero">
+    <a class="detail-back" href="../../projects.html#all-projects">← Back to all projects</a>
+    <div class="project-hero-grid">
+      <div>
+        <p class="eyebrow">Engineering Project</p>
+        <h1 class="project-title">SSM-3DRecon</h1>
+        <p class="project-subtitle">Builds a metric-scale 3D mesh from a phone video. A PyTorch state-space model smooths depth estimates across frames before 3D fusion.</p>
+      </div>
+      <div class="project-meta" aria-label="Project information">
+        <div class="meta-card"><span>Status</span><strong>Research prototype</strong></div>
+        <div class="meta-card"><span>Focus</span><strong>PyTorch · State-Space Models · 3D Reconstruction</strong></div>
+      </div>
+    </div>
+  </div>
+  <section class="container project-section">
+    <h2>Overview</h2>
+    <p>SSM-3DRecon addresses a common problem in monocular 3D reconstruction: depth estimated independently for every frame can flicker, leaving inconsistent geometry when fused.</p>
+  </section>
+  <section class="container project-section">
+    <h2>Project media</h2>
+    <figure class="detail-figure">
+      <img src="../../assets/detail-ssm-3d-recon.webp" alt="A sample RGB frame and its depth image viewed side by side" decoding="async" />
+      <figcaption>RGB and depth from the repository&#x27;s smoke test. This is an input check, not a final reconstructed mesh.</figcaption>
+    </figure>
+  </section>
+  <section class="container project-section">
+    <h2>How it works</h2>
+    <ol class="bullet-list">
+      <li>Extract frames and estimate camera motion from a phone video.</li>
+      <li>Predict depth maps, then apply a PyTorch S5 state-space model to reduce variations across the sequence.</li>
+      <li>Fuse the refined depth maps into a metric mesh.</li>
+    </ol>
+  </section>
+  <section class="container project-section">
+    <h2>Current status</h2>
+    <p>This is a research prototype. The portfolio does not use a single development-sequence result as evidence that the method generalises.</p>
+  </section>
+  <section class="container project-section">
+    <h2>Links</h2>
+    <ul class="bullet-list detail-links">
+      <li><a href="https://github.com/Ghost159915/ssm-3d-recon">SSM-3DRecon source and pipeline</a></li>
+    </ul>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Benas Vaičiulis</p>
+        <p class="footer-text">Mechatronics engineer building robotic systems with precision and care.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../projects.html">Projects</a>
+        <a href="../../about.html">About</a>
+        <a href="../../contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/benasvaiciulis" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Ghost159915" target="_blank">GitHub</a>
+        <a href="https://www.instagram.com/benas_vaiciulis/" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

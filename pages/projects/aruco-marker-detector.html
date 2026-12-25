@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArUco Marker Detector - Benas Vaičiulis</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8MSXBQBTN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q8MSXBQBTN', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+  </script>
+  <style>
+    .portfolio-detail .project-hero, .portfolio-detail .project-section { padding-inline: 1.5rem; }
+    .portfolio-detail .project-title { line-height: 1.18; margin: .5rem 0 .8rem; }
+    .portfolio-detail .project-section { padding-top: 1.55rem; padding-bottom: 1.55rem; }
+    .portfolio-detail .project-section + .project-section { border-top: 1px solid var(--line); }
+    .detail-back { display: inline-block; color: var(--muted); margin-bottom: 1.3rem; text-underline-offset: .2em; }
+    .detail-figure { margin: 0; max-width: 950px; }
+    .detail-figure img { max-height: 640px; border-radius: 14px; border: 1px solid var(--line); object-fit: contain; }
+    .detail-figure.is-mark img { width: 112px; height: 112px; padding: 22px; background: #f5f6f8; }
+    .detail-figure figcaption { margin-top: .65rem; color: var(--muted); font-size: .95rem; }
+    .detail-links a { color: var(--ink); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    .detail-media-gap { display: inline-block; border: 1px dashed var(--line); border-radius: 10px; padding: .7rem .9rem; }
+    @media (max-width: 640px) { .portfolio-detail .site-header .nav { padding-inline: .75rem; } .portfolio-detail .site-header .nav-links { gap: .65rem; } }
+  </style>
+</head>
+<body class="portfolio-detail">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../../about.html">Benas Vaičiulis</a>
+      <nav class="nav-links">
+        <a href="../../projects.html" class="active">Projects</a>
+        <a href="../../about.html">About</a>
+        <a href="../../contact.html" class="btn-primary">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+  <div class="container project-hero">
+    <a class="detail-back" href="../../projects.html#all-projects">← Back to all projects</a>
+    <div class="project-hero-grid">
+      <div>
+        <p class="eyebrow">Engineering Project</p>
+        <h1 class="project-title">ArUco Marker Detector</h1>
+        <p class="project-subtitle">Uses compact neural networks to find ArUco markers, estimate their corners and read their IDs. Early results compare it with OpenCV on synthetic images and a small real-camera test.</p>
+      </div>
+      <div class="project-meta" aria-label="Project information">
+        <div class="meta-card"><span>Status</span><strong>Working prototype; validation in progress</strong></div>
+        <div class="meta-card"><span>Focus</span><strong>Computer Vision · PyTorch · OpenCV</strong></div>
+      </div>
+    </div>
+  </div>
+  <section class="container project-section">
+    <h2>Overview</h2>
+    <p>A compact vision pipeline for locating fiducial markers and reading their IDs under challenging image conditions, with a comparison against OpenCV&#x27;s detector.</p>
+  </section>
+  <section class="container project-section">
+    <h2>Project media</h2>
+    <figure class="detail-figure">
+      <img src="../../assets/detail-aruco-marker-detector.webp" alt="OpenCV and the neural detector on one example of blurred and partially covered markers" decoding="async" />
+      <figcaption>One development example from the project, not an aggregate benchmark.</figcaption>
+    </figure>
+  </section>
+  <section class="container project-section">
+    <h2>How it works</h2>
+    <ol class="bullet-list">
+      <li>A small network proposes marker locations and estimates the positions of the four corners.</li>
+      <li>A refinement step sharpens the corners. A second, smaller network reads the marker ID from the cropped area.</li>
+      <li>Development comparisons cover conditions such as blur, shadow, occlusion and markers near the frame edge.</li>
+    </ol>
+  </section>
+  <section class="container project-section">
+    <h2>Current status</h2>
+    <p>The available results come from synthetic development sets and a small real-camera check. They are not final test-set or production performance figures.</p>
+  </section>
+  <section class="container project-section">
+    <h2>Links</h2>
+    <ul class="bullet-list detail-links">
+      <li><a href="https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html">OpenCV ArUco detection guide (technology reference)</a></li>
+    </ul>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Benas Vaičiulis</p>
+        <p class="footer-text">Mechatronics engineer building robotic systems with precision and care.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../projects.html">Projects</a>
+        <a href="../../about.html">About</a>
+        <a href="../../contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/benasvaiciulis" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Ghost159915" target="_blank">GitHub</a>
+        <a href="https://www.instagram.com/benas_vaiciulis/" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

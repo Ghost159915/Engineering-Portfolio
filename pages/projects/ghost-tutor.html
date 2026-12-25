@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ghost Tutor - Benas Vaičiulis</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../css/styles.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8MSXBQBTN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q8MSXBQBTN', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+  </script>
+  <style>
+    .portfolio-detail .project-hero, .portfolio-detail .project-section { padding-inline: 1.5rem; }
+    .portfolio-detail .project-title { line-height: 1.18; margin: .5rem 0 .8rem; }
+    .portfolio-detail .project-section { padding-top: 1.55rem; padding-bottom: 1.55rem; }
+    .portfolio-detail .project-section + .project-section { border-top: 1px solid var(--line); }
+    .detail-back { display: inline-block; color: var(--muted); margin-bottom: 1.3rem; text-underline-offset: .2em; }
+    .detail-figure { margin: 0; max-width: 950px; }
+    .detail-figure img { max-height: 640px; border-radius: 14px; border: 1px solid var(--line); object-fit: contain; }
+    .detail-figure.is-mark img { width: 112px; height: 112px; padding: 22px; background: #f5f6f8; }
+    .detail-figure figcaption { margin-top: .65rem; color: var(--muted); font-size: .95rem; }
+    .detail-links a { color: var(--ink); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    .detail-media-gap { display: inline-block; border: 1px dashed var(--line); border-radius: 10px; padding: .7rem .9rem; }
+    @media (max-width: 640px) { .portfolio-detail .site-header .nav { padding-inline: .75rem; } .portfolio-detail .site-header .nav-links { gap: .65rem; } }
+  </style>
+</head>
+<body class="portfolio-detail">
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../../about.html">Benas Vaičiulis</a>
+      <nav class="nav-links">
+        <a href="../../projects.html" class="active">Projects</a>
+        <a href="../../about.html">About</a>
+        <a href="../../contact.html" class="btn-primary">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+  <div class="container project-hero">
+    <a class="detail-back" href="../../projects.html#all-projects">← Back to all projects</a>
+    <div class="project-hero-grid">
+      <div>
+        <p class="eyebrow">Engineering Project</p>
+        <h1 class="project-title">Ghost Tutor</h1>
+        <p class="project-subtitle">An AI coding tutor that shows code as ghost text and asks learners to type it themselves, then flags mistakes and gives feedback.</p>
+      </div>
+      <div class="project-meta" aria-label="Project information">
+        <div class="meta-card"><span>Status</span><strong>VS Code extension published</strong></div>
+        <div class="meta-card"><span>Focus</span><strong>Developer Tools · VS Code · Education</strong></div>
+      </div>
+    </div>
+  </div>
+  <section class="container project-section">
+    <h2>Overview</h2>
+    <p>Ghost Tutor is a VS Code extension for learning by typing code instead of accepting generated completions. It combines a guided project plan with practice inside the editor.</p>
+  </section>
+  <section class="container project-section">
+    <h2>Project media</h2>
+    <figure class="detail-figure is-mark">
+      <img src="../../assets/detail-ghost-tutor.svg" alt="Ghost Tutor ghost mark" decoding="async" />
+      <figcaption>Project mark from the extension&#x27;s media folder.</figcaption>
+    </figure>
+  </section>
+  <section class="container project-section">
+    <h2>How it works</h2>
+    <ol class="bullet-list">
+      <li>The tutor and learner agree on a small next step.</li>
+      <li>The proposed code appears as faint ghost text. The learner types it, with feedback when the typed code differs.</li>
+      <li>After a file is finished, the tutor opens a review explaining what the code does and where the learner had trouble.</li>
+    </ol>
+  </section>
+  <section class="container project-section">
+    <h2>Current status</h2>
+    <p>The VS Code extension has a public Marketplace listing. The project repository itself is not linked here.</p>
+  </section>
+  <section class="container project-section">
+    <h2>Links</h2>
+    <ul class="bullet-list detail-links">
+      <li><a href="https://marketplace.visualstudio.com/items?itemName=benasvaiciulis.ghost-tutor">Install or read about Ghost Tutor in the VS Code Marketplace</a></li>
+    </ul>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Benas Vaičiulis</p>
+        <p class="footer-text">Mechatronics engineer building robotic systems with precision and care.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../../projects.html">Projects</a>
+        <a href="../../about.html">About</a>
+        <a href="../../contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/benasvaiciulis" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Ghost159915" target="_blank">GitHub</a>
+        <a href="https://www.instagram.com/benas_vaiciulis/" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
