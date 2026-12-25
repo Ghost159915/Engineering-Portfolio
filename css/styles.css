@@ -751,3 +751,12 @@ p { color: var(--muted); }
 @media (max-width: 480px) {
   .projects-grid { grid-template-columns: 1fr; }
 }
+
+/* Project results, shared by the portfolio detail pages. */
+.project-results .result-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .8rem; margin: 1rem 0 1.25rem; }
+.project-results .result-stat { display: flex; flex-direction: column; gap: .45rem; min-width: 0; padding: 1rem; border: 1px solid rgba(165, 190, 219, .22); border-radius: .85rem; background: rgba(114, 149, 193, .08); }
+.project-results .result-stat dt { color: #c9d5e4; font-size: .9rem; line-height: 1.4; order: 2; }
+.project-results .result-stat dd { margin: 0; color: #f4f6fa; font-size: clamp(1.26rem, 3vw, 1.85rem); font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
+.project-results p { max-width: 76ch; }
+.project-results p + p { margin-top: .65rem; }
+@media (max-width: 600px) { .project-results { padding-inline: 1rem; } }
