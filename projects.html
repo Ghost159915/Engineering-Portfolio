@@ -20,6 +20,21 @@
       allow_ad_personalization_signals: false,
     });
   </script>
+  <style>
+    .project-status { justify-self: start; color: var(--ink); border-color: rgba(255, 122, 82, .46); letter-spacing: .03em; text-transform: none; }
+    .project-card--text { border-top: 2px solid rgba(255, 122, 82, .48); }
+    .project-card--text:hover { transform: none; }
+    .project-card--text .project-source { display: inline; width: fit-content; height: auto; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; font-size: .9rem; }
+    .projects-grid.catalog { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+    #all-projects, .projects-grid.catalog article[id] { scroll-margin-top: 7rem; }
+    @media (max-width: 640px) {
+      .site-header .nav { padding-inline: .75rem; }
+      .site-header .nav-links { gap: .65rem; }
+      .projects-hero { padding-inline: 1.5rem; }
+      .projects-hero::before, .featured-wrap::after { left: 0; max-width: 100%; }
+      .featured-wrap::before { right: 0; max-width: 100%; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -34,7 +49,7 @@
   </header>
 
   <main class="container projects-hero">
-    <p class="eyebrow">Selected Work</p>
+    <p class="eyebrow">Engineering Portfolio</p>
     <h1>Robotics, control, 
       and systems integration.</h1>
     <p class="section-text">
@@ -59,6 +74,7 @@
                 <span class="project-card__badge">Featured</span>
                 <img src="assets/teleoperation-placeholder.svg" alt="Teleoperation" />
                 <div class="project-card-content">
+                  <span class="tag project-status">Prototype documented</span>
                   <h3>Teleoperation</h3>
                   <p>Remote control link between a miniature arm and a UR5e manipulator.</p>
                   <div class="tag-list">
@@ -75,6 +91,7 @@
                 <span class="project-card__badge">Featured</span>
                 <img src="assets/inspectai-hero.svg" alt="InspectAI — agentic visual inspection system" />
                 <div class="project-card-content">
+                  <span class="tag project-status">Working prototype</span>
                   <h3>InspectAI</h3>
                   <p>Agentic visual inspection pipeline using YOLOv8, RAG, and a local LLM to generate structured defect reports.</p>
                   <div class="tag-list">
@@ -94,13 +111,192 @@
     </div>
 
     <div class="section-separator">
-      <h2 class="section-title">All Projects</h2>
+      <h2 class="section-title" id="all-projects">All Projects</h2>
     </div>
-    <div class="projects-grid">
+    <div class="projects-grid catalog">
+      <article class="project-card project-card--text" id="robotagent">
+        <div class="project-card-content">
+          <span class="tag project-status">Working simulation prototype</span>
+          <h3>RobotAgent</h3>
+          <p>A language-model agent selects pick, place and stack skills for a simulated UR5e, then checks the result with camera feedback.</p>
+          <div class="tag-list">
+            <span class="tag">Robotics</span>
+            <span class="tag">Agentic AI</span>
+            <span class="tag">Simulation</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card project-card--text" id="dual-ur5e-cube-cell">
+        <div class="project-card-content">
+          <span class="tag project-status">Benchmarked simulation; hardware not verified</span>
+          <h3>UR5e Dual-Arm Cube Cell</h3>
+          <p>Two simulated UR5e arms work together to pick up, solve, and place a Rubik’s Cube. Simulation trials exercised recovery from joint faults.</p>
+          <div class="tag-list">
+            <span class="tag">Robotics</span>
+            <span class="tag">Simulation</span>
+            <span class="tag">Fault Recovery</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card project-card--text" id="langrobot">
+        <div class="project-card-content">
+          <span class="tag project-status">Simulation prototype; integration in progress</span>
+          <h3>LangRobot</h3>
+          <p>Turns plain-English commands into tasks for a simulated Franka Panda arm. Camera tracking and arm motion have been tested; full pick-and-place is unverified.</p>
+          <div class="tag-list">
+            <span class="tag">ROS 2</span>
+            <span class="tag">Gazebo</span>
+            <span class="tag">MoveIt 2</span>
+          </div>
+          <a class="project-source" href="https://github.com/Ghost159915/LangRobot">View source</a>
+        </div>
+      </article>
+
+      <article class="project-card project-card--text" id="iphoneslam">
+        <div class="project-card-content">
+          <span class="tag project-status">Alpha prototype; tested on two real scans</span>
+          <h3>iPhoneSLAM</h3>
+          <p>Uses an iPhone without LiDAR to capture a space and export a robot navigation map, a textured mesh, and a scene with collisions for Isaac Sim.</p>
+          <div class="tag-list">
+            <span class="tag">ARKit</span>
+            <span class="tag">3D Reconstruction</span>
+            <span class="tag">Isaac Sim</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card project-card--text" id="blackswan-aruco">
+        <div class="project-card-content">
+          <span class="tag project-status">Working prototype; validation in progress</span>
+          <h3>ArUco Marker Detector</h3>
+          <p>Uses compact neural networks to find ArUco markers, estimate their corners and read their IDs. Early results compare it with OpenCV on synthetic images and a small real-camera test.</p>
+          <div class="tag-list">
+            <span class="tag">Computer Vision</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">OpenCV</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card project-card--text" id="event-camera-thesis">
+        <div class="project-card-content">
+          <span class="tag project-status">Thesis submitted; paper in preparation</span>
+          <h3>Event-Camera Object Detection</h3>
+          <p>Reproduced an event-camera detection baseline and compared state-space model designs for accuracy, latency and performance across playback speeds.</p>
+          <div class="tag-list">
+            <span class="tag">Research</span>
+            <span class="tag">Event Cameras</span>
+            <span class="tag">State-Space Models</span>
+          </div>
+          <a class="project-source" href="https://github.com/Ghost159915/thesis-ssm-event-cameras">View source</a>
+        </div>
+      </article>
+
+      <article class="project-card project-card--text" id="ssm-3d-recon">
+        <div class="project-card-content">
+          <span class="tag project-status">Research prototype</span>
+          <h3>SSM-3DRecon</h3>
+          <p>Builds a metric-scale 3D mesh from a phone video. A PyTorch state-space model smooths depth estimates across frames before 3D fusion.</p>
+          <div class="tag-list">
+            <span class="tag">PyTorch</span>
+            <span class="tag">State-Space Models</span>
+            <span class="tag">3D Reconstruction</span>
+          </div>
+          <a class="project-source" href="https://github.com/Ghost159915/ssm-3d-recon">View source</a>
+        </div>
+      </article>
+
+      <article class="project-card project-card--text" id="ghost-tutor">
+        <div class="project-card-content">
+          <span class="tag project-status">VS Code extension published</span>
+          <h3>Ghost Tutor</h3>
+          <p>An AI coding tutor that shows code as ghost text and asks learners to type it themselves, then flags mistakes and gives feedback.</p>
+          <div class="tag-list">
+            <span class="tag">Developer Tools</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Education</span>
+          </div>
+          <a class="project-source" href="https://marketplace.visualstudio.com/items?itemName=benasvaiciulis.ghost-tutor">View Marketplace listing</a>
+        </div>
+      </article>
+
+      <article class="project-card project-card--text" id="simplecv">
+        <div class="project-card-content">
+          <span class="tag project-status">Working prototype</span>
+          <h3>SimpleCV</h3>
+          <p>A webcam app that tracks hand gestures to switch visual filters, draw on the image, and control the mouse.</p>
+          <div class="tag-list">
+            <span class="tag">OpenCV</span>
+            <span class="tag">MediaPipe</span>
+            <span class="tag">Human–Computer Interaction</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card project-card--text" id="livesplat">
+        <div class="project-card-content">
+          <span class="tag project-status">Early prototype; device testing unverified</span>
+          <h3>LiveSplat</h3>
+          <p>An iOS prototype for incremental 3D Gaussian splatting. It uses ARKit and Metal to turn LiDAR and camera frames into a live view and export a scene.</p>
+          <div class="tag-list">
+            <span class="tag">iOS</span>
+            <span class="tag">ARKit</span>
+            <span class="tag">Metal</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card project-card--text" id="bushfire-satellite-study">
+        <div class="project-card-content">
+          <span class="tag project-status">Coursework simulation and report</span>
+          <h3>Bushfire Monitoring Satellite Study</h3>
+          <p>An orbital mission study for bushfire monitoring, using STK to model satellite orbits, sensor coverage and ground-station access.</p>
+          <div class="tag-list">
+            <span class="tag">Aerospace</span>
+            <span class="tag">Orbital Mechanics</span>
+            <span class="tag">STK</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+              <a href="pages/projects/teleoperation.html">
+                <img src="assets/teleoperation-placeholder.svg" alt="Teleoperation" />
+                <div class="project-card-content">
+                  <span class="tag project-status">Prototype documented</span>
+                  <h3>Teleoperation</h3>
+                  <p>Remote control link between a miniature arm and a UR5e manipulator.</p>
+                  <div class="tag-list">
+                    <span class="tag">ROS2</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Control</span>
+                  </div>
+                </div>
+              </a>
+            </article>
+
+      <article class="project-card">
+              <a href="pages/projects/inspect-ai.html">
+                <img src="assets/inspectai-hero.svg" alt="InspectAI — agentic visual inspection system" />
+                <div class="project-card-content">
+                  <span class="tag project-status">Working prototype</span>
+                  <h3>InspectAI</h3>
+                  <p>Agentic visual inspection pipeline using YOLOv8, RAG, and a local LLM to generate structured defect reports.</p>
+                  <div class="tag-list">
+                    <span class="tag">AI/ML</span>
+                    <span class="tag">YOLOv8</span>
+                    <span class="tag">LangChain</span>
+                  </div>
+                </div>
+              </a>
+            </article>
       <article class="project-card">
         <a href="pages/projects/bionic-hand.html">
           <img src="assets/FinalHand.png" alt="Bionic Hand" />
           <div class="project-card-content">
+            <span class="tag project-status">Coursework prototype</span>
             <h3>Bionic Hand</h3>
             <p>Mechanical prosthesis design for fast-grip, high-load tasks.</p>
             <div class="tag-list">
@@ -115,6 +311,7 @@
         <a href="pages/projects/kfc-bucket.html">
           <img src="assets/SDG.png" alt="KFC Bucket" />
           <div class="project-card-content">
+            <span class="tag project-status">Design documented; build unconfirmed</span>
             <h3>KFC Bucket</h3>
             <p>Autonomous water drone for debris capture and navigation.</p>
             <div class="tag-list">
@@ -129,6 +326,7 @@
         <a href="pages/projects/search-and-rescue-drone.html">
           <img src="assets/Webots.jpg" alt="Search and Rescue Drone" />
           <div class="project-card-content">
+            <span class="tag project-status">Coursework simulation</span>
             <h3>Search and Rescue Drone</h3>
             <p>Multi-robot simulation with wall following and target detection.</p>
             <div class="tag-list">
@@ -143,6 +341,7 @@
         <a href="pages/projects/ai-assisted-web-development.html">
           <img src="assets/AIWebDev.jpg" alt="AI-Assisted Web Development" />
           <div class="project-card-content">
+            <span class="tag project-status">Live website</span>
             <h3>AI-Assisted Web Development</h3>
             <p>Portfolio built with AI-assisted planning and rapid iteration.</p>
             <div class="tag-list">
@@ -157,6 +356,7 @@
         <a href="pages/projects/micromouse.html">
           <img src="assets/Webots.jpg" alt="Micromouse" />
           <div class="project-card-content">
+            <span class="tag project-status">Prototype; tuning in progress</span>
             <h3>Micromouse</h3>
             <p>Autonomous maze navigation with fast path planning.</p>
             <div class="tag-list">
@@ -171,6 +371,7 @@
         <a href="pages/projects/weather-prediction-system.html">
           <img src="assets/AIWebDev.jpg" alt="Weather Prediction System" />
           <div class="project-card-content">
+            <span class="tag project-status">Latest documented status: in progress</span>
             <h3>Weather Prediction System</h3>
             <p>AI time-series forecasting for short-term weather signals.</p>
             <div class="tag-list">
@@ -186,6 +387,7 @@
         <a href="pages/projects/movie-recommender-system.html">
           <img src="assets/AI.jpg" alt="Movie Recommender System" />
           <div class="project-card-content">
+            <span class="tag project-status">Notebook prototype</span>
             <h3>Movie Recommender System</h3>
             <p>Personalized recommendations using collaborative filtering.</p>
             <div class="tag-list">
