@@ -23,9 +23,10 @@
   <style>
     .project-status { justify-self: start; color: var(--ink); border-color: rgba(255, 122, 82, .46); letter-spacing: .03em; text-transform: none; }
     .project-card--text { border-top: 2px solid rgba(255, 122, 82, .48); }
-    .project-card--text:hover { transform: none; }
+    .project-card--text:hover, .project-card--text:focus-within { border-color: var(--accent-2); }
     .project-card--text .project-source { display: inline; width: fit-content; height: auto; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; font-size: .9rem; }
     .projects-grid.catalog { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+    .project-card--text .project-detail-link:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -3px; }
     #all-projects, .projects-grid.catalog article[id] { scroll-margin-top: 7rem; }
     @media (max-width: 640px) {
       .site-header .nav { padding-inline: .75rem; }
@@ -115,6 +116,7 @@
     </div>
     <div class="projects-grid catalog">
       <article class="project-card project-card--text" id="robotagent">
+        <a class="project-detail-link" href="pages/projects/robotagent.html">
         <div class="project-card-content">
           <span class="tag project-status">Working simulation prototype</span>
           <h3>RobotAgent</h3>
@@ -124,10 +126,13 @@
             <span class="tag">Agentic AI</span>
             <span class="tag">Simulation</span>
           </div>
+          <span class="project-source">View project details →</span>
         </div>
+        </a>
       </article>
 
       <article class="project-card project-card--text" id="dual-ur5e-cube-cell">
+        <a class="project-detail-link" href="pages/projects/dual-ur5e-cube-cell.html">
         <div class="project-card-content">
           <span class="tag project-status">Benchmarked simulation; hardware not verified</span>
           <h3>UR5e Dual-Arm Cube Cell</h3>
@@ -137,10 +142,13 @@
             <span class="tag">Simulation</span>
             <span class="tag">Fault Recovery</span>
           </div>
+          <span class="project-source">View project details →</span>
         </div>
+        </a>
       </article>
 
       <article class="project-card project-card--text" id="langrobot">
+        <a class="project-detail-link" href="pages/projects/langrobot.html">
         <div class="project-card-content">
           <span class="tag project-status">Simulation prototype; integration in progress</span>
           <h3>LangRobot</h3>
@@ -150,11 +158,13 @@
             <span class="tag">Gazebo</span>
             <span class="tag">MoveIt 2</span>
           </div>
-          <a class="project-source" href="https://github.com/Ghost159915/LangRobot">View source</a>
+          <span class="project-source">View project details →</span>
         </div>
+        </a>
       </article>
 
       <article class="project-card project-card--text" id="iphoneslam">
+        <a class="project-detail-link" href="pages/projects/iphoneslam.html">
         <div class="project-card-content">
           <span class="tag project-status">Alpha prototype; tested on two real scans</span>
           <h3>iPhoneSLAM</h3>
@@ -164,10 +174,13 @@
             <span class="tag">3D Reconstruction</span>
             <span class="tag">Isaac Sim</span>
           </div>
+          <span class="project-source">View project details →</span>
         </div>
+        </a>
       </article>
 
-      <article class="project-card project-card--text" id="blackswan-aruco">
+      <article class="project-card project-card--text" id="aruco-marker-detector">
+        <a class="project-detail-link" href="pages/projects/aruco-marker-detector.html">
         <div class="project-card-content">
           <span class="tag project-status">Working prototype; validation in progress</span>
           <h3>ArUco Marker Detector</h3>
@@ -177,10 +190,13 @@
             <span class="tag">PyTorch</span>
             <span class="tag">OpenCV</span>
           </div>
+          <span class="project-source">View project details →</span>
         </div>
+        </a>
       </article>
 
       <article class="project-card project-card--text" id="event-camera-thesis">
+        <a class="project-detail-link" href="pages/projects/event-camera-thesis.html">
         <div class="project-card-content">
           <span class="tag project-status">Thesis submitted; paper in preparation</span>
           <h3>Event-Camera Object Detection</h3>
@@ -190,11 +206,13 @@
             <span class="tag">Event Cameras</span>
             <span class="tag">State-Space Models</span>
           </div>
-          <a class="project-source" href="https://github.com/Ghost159915/thesis-ssm-event-cameras">View source</a>
+          <span class="project-source">View project details →</span>
         </div>
+        </a>
       </article>
 
       <article class="project-card project-card--text" id="ssm-3d-recon">
+        <a class="project-detail-link" href="pages/projects/ssm-3d-recon.html">
         <div class="project-card-content">
           <span class="tag project-status">Research prototype</span>
           <h3>SSM-3DRecon</h3>
@@ -204,11 +222,13 @@
             <span class="tag">State-Space Models</span>
             <span class="tag">3D Reconstruction</span>
           </div>
-          <a class="project-source" href="https://github.com/Ghost159915/ssm-3d-recon">View source</a>
+          <span class="project-source">View project details →</span>
         </div>
+        </a>
       </article>
 
       <article class="project-card project-card--text" id="ghost-tutor">
+        <a class="project-detail-link" href="pages/projects/ghost-tutor.html">
         <div class="project-card-content">
           <span class="tag project-status">VS Code extension published</span>
           <h3>Ghost Tutor</h3>
@@ -218,47 +238,9 @@
             <span class="tag">VS Code</span>
             <span class="tag">Education</span>
           </div>
-          <a class="project-source" href="https://marketplace.visualstudio.com/items?itemName=benasvaiciulis.ghost-tutor">View Marketplace listing</a>
+          <span class="project-source">View project details →</span>
         </div>
-      </article>
-
-      <article class="project-card project-card--text" id="simplecv">
-        <div class="project-card-content">
-          <span class="tag project-status">Working prototype</span>
-          <h3>SimpleCV</h3>
-          <p>A webcam app that tracks hand gestures to switch visual filters, draw on the image, and control the mouse.</p>
-          <div class="tag-list">
-            <span class="tag">OpenCV</span>
-            <span class="tag">MediaPipe</span>
-            <span class="tag">Human–Computer Interaction</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="project-card project-card--text" id="livesplat">
-        <div class="project-card-content">
-          <span class="tag project-status">Early prototype; device testing unverified</span>
-          <h3>LiveSplat</h3>
-          <p>An iOS prototype for incremental 3D Gaussian splatting. It uses ARKit and Metal to turn LiDAR and camera frames into a live view and export a scene.</p>
-          <div class="tag-list">
-            <span class="tag">iOS</span>
-            <span class="tag">ARKit</span>
-            <span class="tag">Metal</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="project-card project-card--text" id="bushfire-satellite-study">
-        <div class="project-card-content">
-          <span class="tag project-status">Coursework simulation and report</span>
-          <h3>Bushfire Monitoring Satellite Study</h3>
-          <p>An orbital mission study for bushfire monitoring, using STK to model satellite orbits, sensor coverage and ground-station access.</p>
-          <div class="tag-list">
-            <span class="tag">Aerospace</span>
-            <span class="tag">Orbital Mechanics</span>
-            <span class="tag">STK</span>
-          </div>
-        </div>
+        </a>
       </article>
 
       <article class="project-card">
