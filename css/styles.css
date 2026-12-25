@@ -760,3 +760,271 @@ p { color: var(--muted); }
 .project-results p { max-width: 76ch; }
 .project-results p + p { margin-top: .65rem; }
 @media (max-width: 600px) { .project-results { padding-inline: 1rem; } }
+
+/* Portfolio UI refactor review draft. */
+/* portfolio-ui-refactor.css: additive layer. REVIEW DRAFT.
+   Load straight after css/styles.css (or append to it). Selectors are weighted
+   to win over the inline <style> blocks in projects.html and .portfolio-detail
+   pages. No new fonts, assets or dependencies.
+   Idea: project facts sit in a ruled title block, like the one on a CAD sheet. */
+
+:root {
+  --gutter: 1.5rem;
+  --surface: #11151c;
+  --surface-up: #1a202b;
+  --rule: rgba(245, 246, 248, 0.16);
+  --rule-strong: rgba(245, 246, 248, 0.42);
+  --body-ink: #b9bec9;
+  --focus: #a9bcff; /* cool, so focus never looks like the coral hover */
+}
+
+/* ---------- Focus: one calm ring everywhere ---------- */
+body :is(a, button, input, textarea, summary, pre):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+body :is(.btn-primary, .btn-secondary, .featured-btn):focus-visible { border-radius: 999px; }
+body .form-field :is(input, textarea):focus-visible { outline-offset: 1px; border-radius: 12px; }
+/* Cards clip overflow, so their ring sits inside the edge */
+body .project-card a:focus-visible,
+body .project-card--text .project-detail-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -5px;
+  border-radius: 10px;
+}
+
+/* ---------- Shared navigation ---------- */
+body .site-header .container.nav {
+  padding: 0.6rem var(--gutter);
+  gap: 0.25rem 1.5rem;
+}
+.site-header { background: rgba(11, 13, 17, 0.94); }
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.1rem;
+}
+body .site-header .nav-links { gap: 1.6rem; }
+.nav-links a:not(.btn-primary) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--body-ink);
+}
+.nav-links a:not(.btn-primary):hover,
+.nav-links a.active:not(.btn-primary) { color: var(--ink); }
+.nav-links a:not(.btn-primary)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.45rem;
+  height: 2px;
+  background: transparent;
+}
+.nav-links a:not(.btn-primary):hover::after { background: var(--rule-strong); }
+.nav-links a.active:not(.btn-primary)::after { background: var(--accent-2); }
+.nav-links .btn-primary { min-height: 44px; box-shadow: none; }
+
+/* ---------- Shared page edges: these mains and sections reset to 0 ---------- */
+body .container:is(.hero, .contact-layout, .projects-hero, .project-hero, .section, .project-section) {
+  padding-inline: var(--gutter);
+}
+
+/* Decorative glows on About pushed the page sideways */
+.feature-grid::before { left: 0; max-width: 100%; }
+.beyond-section::before { right: 0; max-width: 100%; }
+
+/* ---------- Project index: heading ---------- */
+main.projects-hero { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
+.projects-hero h1 {
+  max-width: 17ch;
+  margin-bottom: 1.1rem;
+  font-size: clamp(2.25rem, 6vw, 4.25rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.projects-hero .section-text { max-width: 54ch; font-size: 1.1rem; color: var(--body-ink); }
+:is(.projects-hero, .project-hero) .eyebrow {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.projects-hero::before,
+.featured-wrap::before,
+.featured-wrap::after { display: none; } /* also ends the sideways overflow */
+
+/* ---------- Project index: featured carousel ---------- */
+.featured-header { min-height: 44px; margin-bottom: 1rem; padding-right: 108px; }
+.featured-header .section-title,
+.section-separator .section-title { margin: 0; font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.02em; }
+.featured-viewport { max-width: none; border-radius: 14px; }
+.featured-track { padding-bottom: 0; scroll-behavior: auto; } /* script asks for smooth itself */
+/* Controls move up beside the heading, clear of the card at every width */
+.project-card.featured img { aspect-ratio: 16 / 10; }
+body .featured-btn { top: calc(-44px - 1rem); width: 44px; height: 44px; transform: none; background: var(--surface); border-color: var(--rule-strong); }
+body .featured-btn--left { left: auto; right: 54px; }
+body .featured-btn--right { right: 0; }
+body .featured-btn:hover { background: var(--ink); color: var(--bg); transform: none; }
+
+/* ---------- Project cards ---------- */
+.section-separator { margin: clamp(3rem, 7vw, 4.5rem) 0 1.5rem; padding-top: 1.75rem; }
+body .projects-grid.catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+body .project-card,
+body .project-card.ai {
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.project-card-content { flex: 1; grid-template-rows: auto auto 1fr; gap: 0.7rem; padding: 1.5rem; min-width: 0; }
+.project-card h3 {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.16s ease;
+}
+.project-card p { color: var(--body-ink); font-size: 1rem; line-height: 1.55; }
+body .project-card .project-status {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #ff9a7a;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.tag-list { gap: 0.4rem; align-self: end; }
+.tag-list .tag {
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  color: var(--body-ink);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.project-card__badge { left: auto; right: 1rem; background: rgba(11, 13, 17, 0.86); font-size: 0.82rem; letter-spacing: 0; text-transform: none; box-shadow: none; }
+
+/* Whole card is the link: surface, edge and title answer together */
+body .project-card:hover,
+body .project-card.ai:hover { transform: none; box-shadow: none; background: var(--surface-up); border-color: var(--accent-2); }
+body .project-card--text:focus-within:not(:hover) { border-color: var(--rule); }
+.project-card:hover h3 { text-decoration-color: var(--accent-2); }
+body .project-card:active { background: #222a37; }
+
+/* Written cards sit two-up; picture cards three-up, keeping their 16:10 crop */
+@media (min-width: 961px) {
+  body .projects-grid.catalog { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .catalog .project-card { grid-column: span 2; }
+  .catalog .project-card--text { grid-column: span 3; }
+  .project-card.featured .project-card__badge { right: calc(38% + 1rem); }
+  .project-card.featured a { flex-direction: row; }
+  .project-card.featured img { width: 62%; flex: none; border: 0; border-right: 1px solid var(--rule); }
+  .project-card.featured .project-card-content { padding: 2rem; }
+  .project-card.featured h3 { font-size: 2.4rem; }
+}
+
+/* ---------- Project detail: hero and title block ---------- */
+body .container.project-hero { padding-top: clamp(2rem, 5vw, 4rem); padding-bottom: clamp(2.25rem, 5vw, 3.5rem); }
+body .detail-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 1rem; color: var(--body-ink); }
+.detail-back:hover { color: var(--ink); text-decoration-color: var(--accent-2); }
+.project-hero-grid { gap: 2.25rem clamp(2rem, 5vw, 4rem); align-items: end; }
+body .project-hero .project-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+}
+.project-subtitle { max-width: 52ch; font-size: 1.15rem; line-height: 1.55; color: var(--body-ink); }
+.project-meta { gap: 0; border: 1px solid var(--rule-strong); }
+.meta-card {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.meta-card + .meta-card { border-top: 1px solid var(--rule-strong); }
+.meta-card > * { padding: 0.8rem 1rem; }
+.meta-card span { margin: 0; border-right: 1px solid var(--rule-strong); color: var(--body-ink); font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
+.meta-card strong { font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
+
+/* ---------- Project detail: sections ---------- */
+body .container.project-section { padding-block: clamp(2rem, 4.5vw, 3rem); position: relative; }
+body .container.project-section + .project-section { border-top: 0; }
+.project-section::before { content: ""; position: absolute; inset: 0 var(--gutter) auto; border-top: 1px solid var(--rule); }
+.project-section > * { min-width: 0; }
+.project-section h2 { margin-bottom: 1.1rem; font-size: clamp(1.5rem, 3vw, 1.85rem); line-height: 1.15; letter-spacing: -0.02em; }
+.project-section :is(p, li) { max-width: 68ch; color: var(--body-ink); font-size: 1.05rem; }
+.project-section p + p { margin-top: 1.1rem; }
+.project-section .bullet-list li { margin-bottom: 0.8rem; padding-left: 0.25rem; }
+.project-section li::marker { color: var(--accent-2); }
+.project-section :is(strong, code) { color: var(--ink); }
+.project-section code { overflow-wrap: anywhere; }
+.project-section :is(p, li) a { color: var(--ink); text-underline-offset: 0.2em; }
+.project-section :is(p, li) a:hover { text-decoration-color: var(--accent-2); text-decoration-thickness: 2px; }
+.project-section .btn-secondary { min-height: 44px; justify-self: start; }
+
+/* Heading in the margin, text beside it. Media sections stay full width. */
+@media (min-width: 961px) {
+  .project-section:not(:has(.gallery, figure, pre)) { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; }
+  .project-section:not(:has(.gallery, figure, pre)) > * { grid-column: 2; }
+  .project-section:not(:has(.gallery, figure, pre)) > h2 { grid-column: 1; grid-row: 1 / span 12; }
+}
+
+/* ---------- Project detail: media (never cropped) ---------- */
+.gallery { gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+.project-section :is(.gallery, figure) img { border: 1px solid var(--rule); border-radius: 6px; box-shadow: none; }
+.project-section figure { margin: 0; }
+.project-section figure + figure { margin-top: 2.25rem; }
+.gallery figure + figure { margin-top: 0; }
+.project-section :is(figure, img, pre, .gallery) + p { margin-top: 1.25rem; }
+.project-section figcaption { max-width: 68ch; margin-top: 0.75rem; color: var(--body-ink); font-size: 0.95rem; line-height: 1.5; }
+.media-placeholder { border-color: var(--rule-strong); border-radius: 6px; background: none; color: var(--body-ink); }
+
+/* ---------- Footer links: comfortable targets ---------- */
+.footer-links { gap: 0; }
+.footer-links a { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; }
+.footer-links a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  body .projects-grid.catalog { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  :root { --gutter: 1.25rem; }
+  .container { padding-inline: var(--gutter); }
+  body .site-header .container.nav { padding-block: 0.35rem; }
+  body .site-header .nav-links { gap: 0.8rem; font-size: 0.95rem; }
+  body .site-header .container.nav { column-gap: 0.75rem; }
+  .nav-links .btn-primary { padding-inline: 0.95rem; }
+  .project-card-content { padding: 1.25rem; }
+  .meta-card { grid-template-columns: 4.75rem minmax(0, 1fr); }
+  .meta-card > * { padding: 0.75rem; }
+}
+@media (max-width: 389px) {
+  .site-header .brand { min-height: 34px; }
+  .site-header .nav-links { flex: 1 0 100%; }
+  .nav-links .btn-primary { margin-left: auto; }
+}
+
+/* ---------- User preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .btn-primary:hover, .btn-secondary:hover { transform: none; }
+}
+@media (forced-colors: active) {
+  .project-card:hover { outline: 2px solid LinkText; }
+}
