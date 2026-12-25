@@ -38,7 +38,7 @@
       <div>
         <p class="eyebrow">Project</p>
         <h1 class="project-title">KFC Bucket</h1>
-        <p class="project-subtitle">Autonomous water drone for debris removal.</p>
+        <p class="project-subtitle">Coursework design for an autonomous surface drone that would collect floating debris.</p>
       </div>
       <div class="project-meta">
         <div class="meta-card">
@@ -59,29 +59,27 @@
 
   <section class="container project-section">
     <h2>Overview</h2>
-    <p>
-      The Kleanup for Koastlines (KFC) Bucket is an autonomous surface drone designed
-      to collect floating plastic debris from coastal and harbour environments, directly
-      addressing UN Sustainable Development Goal 14 (Life Below Water). Developed by a
-      team of six over one semester, the project took the system from concept through
-      detailed design, simulation, and physical prototype.
-    </p>
-    <p>
-      The drone combines a custom HDPE hexagonal hull with dual brushless motor
-      propulsion, a multi-sensor perception suite, and a fully autonomous navigation
-      stack — capable of identifying debris, plotting an intercept course, and
-      avoiding dynamic obstacles without any human input.
-    </p>
+    <p>The Kleanup for Koastlines (KFC) Bucket is a coursework design for collecting floating plastic debris in coastal and harbour waters. The team produced a detailed design with CAD, electrical and buoyancy calculations, and navigation pseudocode. The submitted report proposed building a physical prototype next.</p>
+  </section>
+
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">Design calculations</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>Assumed target speed for sizing propulsion, not a measured speed</dt><dd>2 m/s</dd></div>
+      <div class="result-stat"><dt>Estimated drag at the design speed under the report&#x27;s model</dt><dd>190.65 N</dd></div>
+      <div class="result-stat"><dt>Assumed submerged frontal area used in the drag calculation</dt><dd>0.093 m²</dd></div>
+    </dl>
+    <p>The team estimated drag from frontal area, water density and an assumed drag coefficient. A separate buoyancy calculation showed why the base hull needed additional flotation. The report includes CAD, electrical design and navigation pseudocode.</p>
+    <p>The submitted report lists a prototype as future work. These are calculations for the design concept, not on-water speed, endurance or collection results.</p>
   </section>
 
   <section class="container project-section">
-    <h2>Technical Specification</h2>
+    <h2>Proposed technical specification</h2>
     <ul class="bullet-list">
-      <li><strong>Hull:</strong> Hexagonal HDPE frame for uniform buoyancy distribution and modular component mounting.</li>
-      <li><strong>Propulsion:</strong> Dual 36 V brushless motors with spiral propellers; parallel Bosch 500 Wh battery packs providing over 2 hours of continuous operation at up to 2 m/s.</li>
-      <li><strong>Perception:</strong> Ublox NEO-M8N GPS for global positioning, MPU-9250 9-DOF IMU for heading and attitude, and TF02-Pro LiDAR (40 m range) for real-time obstacle detection.</li>
-      <li><strong>Navigation:</strong> Waypoint-following with PI heading control. Dijkstra-based path replanning dynamically reroutes around detected obstacles. Sensor fusion on a Raspberry Pi ties all perception inputs into a single navigation state.</li>
-      <li><strong>Collection:</strong> A passive mesh scoop at the bow funnels floating debris into an onboard collection chamber as the drone navigates through target zones.</li>
+      <li><strong>Hull:</strong> Hexagonal hull with additional flotation sized through buoyancy calculations.</li>
+      <li><strong>Propulsion:</strong> Two proposed brushless motors drive propellers, sized for a target speed of 2 m/s.</li>
+      <li><strong>Perception and control:</strong> The design pairs GPS and an IMU for navigation with LiDAR for obstacle detection.</li>
+      <li><strong>Collection:</strong> A passive scoop is intended to guide floating debris into the collection chamber.</li>
     </ul>
   </section>
 
@@ -98,9 +96,8 @@
     <p>
       I originated the drone concept and led the systems integration effort. My
       contributions spanned sensor selection — evaluating GPS, IMU, and LiDAR options
-      against range, weight, and power budget constraints — and implementing the full
-      navigation software stack: waypoint sequencing, PI heading controller, and
-      Dijkstra obstacle-rerouting logic. I also co-authored the power architecture
+      against range, weight, and power budget constraints — and outlining the
+      navigation logic for waypoint following and obstacle rerouting. I also co-authored the power architecture
       and collaborated closely with teammates on the SolidWorks CAD assembly and
       wiring schematic.
     </p>

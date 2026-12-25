@@ -38,7 +38,7 @@
       <div>
         <p class="eyebrow">Robotics Project</p>
         <h1 class="project-title">Micromouse</h1>
-        <p class="project-subtitle">Autonomous maze-solving robot combining flood-fill exploration, shortest-path optimisation, and PID motion control.</p>
+        <p class="project-subtitle">Coursework maze robot exploring computer-vision path planning, sensing and PID motion control.</p>
       </div>
       <div class="project-meta">
         <div class="meta-card">
@@ -59,61 +59,40 @@
 
   <section class="container project-section">
     <h2>Overview</h2>
-    <p>
-      Micromouse is a classic competitive robotics challenge: a small autonomous
-      robot must navigate an unseen 16 × 16 cell maze, find the centre, and then
-      return on the fastest possible path. This project builds a complete micromouse
-      from hardware up — covering PCB design, embedded firmware, maze-mapping
-      algorithms, and speed-run motion control.
-    </p>
-    <p>
-      The project is currently in active development, with sensor integration and
-      flood-fill mapping complete and PID speed-run tuning underway.
-    </p>
+    <p>The coursework challenge was to plan a route through a maze and follow it using an autonomous wheeled robot. The public project code includes embedded sensing and control modules and a separate computer-vision component.</p>
+  </section>
+
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">Course targets and implemented modules</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>Maze size documented for the coursework challenge</dt><dd>10 × 10 cells</dd></div>
+      <div class="result-stat"><dt>Width of one course maze cell</dt><dd>180 mm</dd></div>
+      <div class="result-stat"><dt>Course tolerance for the 90° turn exercise, not a measured result</dt><dd>±3°</dd></div>
+    </dl>
+    <p>The project repository contains embedded modules for motor control, wheel encoders, an IMU, LiDAR and PID, alongside a separate computer-vision component. The course specifies an Arduino Nano; the board used on the final build is not stated here.</p>
+    <p>The course targets are not test results for this robot. No independently documented course completion time or measured turn error is reported here.</p>
   </section>
 
   <section class="container project-section">
-    <h2>Hardware</h2>
+    <h2>Hardware documented in the project</h2>
     <ul class="bullet-list">
-      <li><strong>Microcontroller:</strong> STM32 ARM Cortex-M4 running FreeRTOS for deterministic task scheduling across sensing, control, and communication threads.</li>
-      <li><strong>Drive system:</strong> Dual DC micro gear-motors with quadrature encoders providing closed-loop wheel-speed feedback at 1 kHz.</li>
-      <li><strong>Sensing:</strong> Four IR emitter–detector pairs (front, front-left, front-right, diagonal) for wall detection and lateral centering within cells.</li>
-      <li><strong>Power:</strong> Single-cell LiPo with a 3.3 V / 5 V regulated supply; total platform mass kept below 100 g for low inertia in high-speed turns.</li>
+      <li><strong>Motion:</strong> The source includes wheel-encoder and motor-control modules.</li>
+      <li><strong>Sensing:</strong> The source includes LiDAR and an IMU.</li>
+      <li><strong>Controller:</strong> The course specification names Arduino Nano. This does not confirm which board was used in the final build.</li>
     </ul>
   </section>
 
   <section class="container project-section">
-    <h2>Software &amp; Algorithms</h2>
+    <h2>Software and algorithms</h2>
     <ul class="bullet-list">
-      <li>
-        <strong>Flood-fill exploration:</strong> During the first run, the robot builds
-        a wall map cell-by-cell using its IR sensors. A flood-fill algorithm continuously
-        updates a distance-to-goal score for every known cell, guiding the robot toward
-        the centre while systematically uncovering unknown passages.
-      </li>
-      <li>
-        <strong>Shortest-path speed run:</strong> Once the centre has been reached, the
-        complete wall map is used to compute the globally optimal route. On the speed-run,
-        the robot follows this path at maximum speed, using diagonal traversal through
-        open straights to cut corner-to-corner distance.
-      </li>
-      <li>
-        <strong>PID motion control:</strong> Independent PID loops govern straight-line
-        speed (encoder feedback) and lateral wall-centering (IR differential). A
-        separate turn-rate controller handles in-place and smooth-curve 90° and 180°
-        turns, calibrated to minimise overshoot at competition speeds.
-      </li>
+      <li><strong>Path planning:</strong> The course workflow uses a maze image to generate a route.</li>
+      <li><strong>Motion control:</strong> PID, encoder and inertial-sensor modules support steering and speed control.</li>
     </ul>
   </section>
 
   <section class="container project-section">
-    <h2>Status &amp; Next Steps</h2>
-    <p>
-      Flood-fill mapping and slow-speed navigation are verified in simulation and on a
-      physical half-size test maze. Current work focuses on PID gain tuning for
-      high-speed straight runs and implementing smooth diagonal motion primitives for
-      the speed-run phase.
-    </p>
+    <h2>Status and next steps</h2>
+    <p>Public materials document the coursework targets and the implementation modules. A measured maze-run time and final controller choice are not confirmed here.</p>
   </section>
   <footer class="site-footer">
     <div class="container footer-grid">

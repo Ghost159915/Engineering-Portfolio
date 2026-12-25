@@ -59,51 +59,24 @@
 
   <section class="container project-section">
     <h2>Overview</h2>
-    <p>
-      This project simulates a multi-robot search-and-rescue mission inside the Webots
-      robotics simulator. Two autonomous C++ agents navigate a procedurally generated
-      maze, cooperate to locate a survivor zone, and return home — without any human
-      intervention or pre-loaded map.
-    </p>
-    <p>
-      The scenario is modelled on real SAR operations where a team of small drones is
-      deployed into a collapsed structure: each robot must independently explore unknown
-      territory, share critical findings over a limited communication channel, and
-      execute a coordinated extraction sequence.
-    </p>
+    <p>This is a Webots coursework simulation inspired by search-and-rescue operations. The simulated platforms are ground robots, not aircraft. Their task is to explore a maze, detect a target zone, coordinate over a virtual channel and return to their starting positions.</p>
+  </section>
+
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">Simulation scope</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>Robots in the Webots search-and-rescue scenario</dt><dd>2 agents</dd></div>
+    </dl>
+    <p>Two Webots ground-robot controllers explore a maze, exchange target information and return to their starting positions. The simulation uses C++ controllers for a Khepera and a ROSbot. Logged distance and heading readings can be used to review a run.</p>
+    <p>The demonstration represents a simulation workflow, not a flown rescue test. No run count, search success rate or field performance is reported here.</p>
   </section>
 
   <section class="container project-section">
-    <h2>How It Works</h2>
+    <h2>How it works</h2>
     <ul class="bullet-list">
-      <li>
-        <strong>Wall-following navigation:</strong> Each robot maintains a 0.2–0.5 m
-        lateral clearance from the nearest wall using distance sensor feedback and a
-        PID heading controller. The algorithm handles both left-hand and right-hand
-        rule variants to improve maze coverage.
-      </li>
-      <li>
-        <strong>Target zone detection:</strong> A zone is considered a survivor location
-        when the robot simultaneously reads walls on its front, left, and right sensors.
-        The detection logic filters transient false positives with a multi-sample
-        confirmation window.
-      </li>
-      <li>
-        <strong>Inter-robot communication:</strong> Upon confirming a target zone, the
-        discovering robot broadcasts a custom <code>TARGET_FOUND</code> message over
-        a shared virtual channel. The partner robot acknowledges receipt, logs the
-        discovery timestamp, and transitions to its homing state.
-      </li>
-      <li>
-        <strong>Synchronised homing:</strong> Both robots retrace a logged sequence of
-        waypoints back to their start positions, achieving return accuracy of ±1 m.
-        Odometry drift is corrected with periodic wall-contact re-calibration.
-      </li>
-      <li>
-        <strong>Continuous data logging:</strong> Throughout the mission, each robot
-        writes timestamped wall-clearance distances and heading data to a CSV log,
-        enabling full post-mission trajectory reconstruction and analysis.
-      </li>
+      <li><strong>Navigation:</strong> Wall following uses distance feedback to negotiate corridors.</li>
+      <li><strong>Target finding:</strong> The controllers confirm a target zone before coordinating with the other robot.</li>
+      <li><strong>Return and review:</strong> The robots return toward their starting positions. Logged sensor and heading data support later review.</li>
     </ul>
   </section>
 
@@ -116,7 +89,7 @@
 
   <section class="container project-section">
     <a href="https://github.com/UNSW-MTRN2500/webots-Ghost159915" target="_blank" class="btn-secondary">
-      View the Code on GitHub
+      Course repository on GitHub (restricted access)
     </a>
   </section>
   <footer class="site-footer">

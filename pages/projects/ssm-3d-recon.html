@@ -82,6 +82,17 @@
       <li>Fuse the refined depth maps into a metric mesh.</li>
     </ol>
   </section>
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">Depth accuracy benchmark</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>TUM RGB-D freiburg1_desk evaluation sequence</dt><dd>200 frames</dd></div>
+      <div class="result-stat"><dt>Absolute relative depth error, a 42.6% reduction</dt><dd>0.0967 → 0.0556</dd></div>
+      <div class="result-stat"><dt>Depth RMSE, baseline versus the temporal model</dt><dd>0.179 → 0.136 m</dd></div>
+    </dl>
+    <p>Depth Anything V2 supplies the first estimate for each frame. A temporal S5 model predicts a bounded correction, and TSDF fusion combines the corrected depths into a 3D surface. The share of estimates within the benchmark&#x27;s 1.25 ratio threshold increased from 90.3% to 97.3%.</p>
+    <p>These measurements describe depth accuracy on one benchmark sequence, not accuracy of the final mesh or general performance on phone footage.</p>
+  </section>
+
   <section class="container project-section">
     <h2>Current status</h2>
     <p>This is a research prototype. The portfolio does not use a single development-sequence result as evidence that the method generalises.</p>

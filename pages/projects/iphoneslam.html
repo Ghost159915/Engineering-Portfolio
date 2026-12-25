@@ -82,6 +82,17 @@
       <li>It exports a ROS navigation map, a textured 3D mesh and an Isaac Sim scene with collision geometry. The outputs share a common coordinate frame.</li>
     </ol>
   </section>
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">Map quality checks</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>Injected pose drift before and after refinement in a synthetic room test</dt><dd>4–5 cm → ~1 cm</dd></div>
+      <div class="result-stat"><dt>Occupancy-map grid resolution for ROS / Nav2 export</dt><dd>5 cm</dd></div>
+      <div class="result-stat"><dt>Automated checks reported for pose, floor, scale, map and export behaviour</dt><dd>9 tests</dd></div>
+    </dl>
+    <p>The synthetic room supplied known geometry to check the map against. The pipeline refines ARKit camera poses, estimates and scales each depth image, then fuses the views before deriving the top-down map. It exports a navigation grid, a 3D mesh and a dataset for Gaussian splatting in a common coordinate frame.</p>
+    <p>The centimetre result is for injected drift in the synthetic test, not a guarantee of real-room measurement accuracy.</p>
+  </section>
+
   <section class="container project-section">
     <h2>Current status</h2>
     <p>The repository documents two scans of a real space. It is an alpha: floor geometry and depth quality can still limit the result. Two scans show feasibility but do not establish performance in other kinds of spaces.</p>

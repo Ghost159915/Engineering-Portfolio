@@ -82,6 +82,16 @@
       <li>The arm has passed simulated movement checks. A MoveIt 2 planning component is implemented, but the complete pick-and-place sequence is not verified.</li>
     </ol>
   </section>
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">What passed in simulation</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>Local tests reported passing in the repository status notes</dt><dd>51</dd></div>
+      <div class="result-stat"><dt>Simulated Franka arm joints controlled through the ROS 2 relay</dt><dd>7 joints</dd></div>
+    </dl>
+    <p>Gazebo movement tests verified that the arm moved to commanded positions. Colour segmentation and camera projection turn a block in the image into a 3D pose, while a separate node converts a natural-language request into a structured command.</p>
+    <p>The MoveIt 2 pick-and-place planner is implemented. The repository separates the verified arm movement from the still-unverified full language-to-pick-and-place loop.</p>
+  </section>
+
   <section class="container project-section">
     <h2>Current status</h2>
     <p>Tested components do not establish end-to-end language-to-manipulation or physical operation.</p>

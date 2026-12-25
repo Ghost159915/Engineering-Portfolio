@@ -82,6 +82,17 @@
       <li>Measure detection accuracy, latency and changes in performance under different playback speeds.</li>
     </ol>
   </section>
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">Held-out Gen1 results</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>Reproduced S5-RVT reference on the Gen1 test set</dt><dd>47.72 mAP</dd></div>
+      <div class="result-stat"><dt>PureSSM on the same test set, with 16.3 million parameters</dt><dd>46.43 mAP</dd></div>
+      <div class="result-stat"><dt>EventSSM latency in the repository&#x27;s eager-mode benchmark</dt><dd>12.6 ms / frame</dd></div>
+    </dl>
+    <p>Accuracy uses COCO mean average precision across IoU thresholds from 0.50 to 0.95. PureSSM retained 69.7% of its original accuracy when the event rate was raised to 10 times the reference rate. The published ConvLSTM checkpoint retained 80.3% in that comparison.</p>
+    <p>The smaller model trades some overall detection accuracy for a smaller parameter count. The accuracy, latency and event-rate results are separate measurements and should not be read as one operating point.</p>
+  </section>
+
   <section class="container project-section">
     <h2>Current status</h2>
     <p>The thesis is submitted. A journal paper is in preparation, not published. The repository and thesis describe the exact experiments and limits.</p>

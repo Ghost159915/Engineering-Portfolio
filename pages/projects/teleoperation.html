@@ -38,7 +38,7 @@
       <div>
         <p class="eyebrow">Featured Project</p>
         <h1 class="project-title">Teleoperation</h1>
-        <p class="project-subtitle">Real-time kinematic mirroring between a custom miniature arm and a UR5e industrial manipulator over ROS2.</p>
+        <p class="project-subtitle">An ongoing project to map a leader arm’s joint movements to a UR5e, using the GELLO framework.</p>
       </div>
       <div class="project-meta">
         <div class="meta-card">
@@ -51,7 +51,7 @@
         </div>
         <div class="meta-card">
           <span>Stack</span>
-          <strong>Python, C++, ROS2, ESP32</strong>
+          <strong>Python, GELLO, MuJoCo</strong>
         </div>
       </div>
     </div>
@@ -59,63 +59,37 @@
 
   <section class="container project-section">
     <h2>Overview</h2>
-    <p>
-      This project builds a live teleoperation link between a custom-fabricated
-      miniature robotic arm and a Universal Robots UR5e industrial manipulator.
-      An operator moves the small, lightweight leader arm by hand and the UR5e
-      mirrors every joint angle in real time — translating human-scale intuitive
-      motion into precise industrial manipulation without direct physical contact
-      with the larger robot.
-    </p>
-    <p>
-      The system is designed as a solo engineering project, covering hardware
-      fabrication, embedded firmware, and a full ROS2 software stack. It is still
-      actively being developed, with force-feedback and compliance control as the
-      next milestones.
-    </p>
+    <p>The aim is to let an operator move a smaller leader arm by hand and have a UR5e follow. The public implementation is a GELLO-based prototype with a simulated UR5e and a separate real-robot interface.</p>
+  </section>
+
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">What the repository demonstrates</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>Target joint positions in the UR5e simulation configuration</dt><dd>6 axes</dd></div>
+      <div class="result-stat"><dt>Configured simulator update rate, not measured end-to-end latency</dt><dd>250 Hz</dd></div>
+    </dl>
+    <p>The public code adapts the GELLO teleoperation framework. It includes a leader-arm agent, joint-offset calibration tooling, a MuJoCo simulation profile and a Universal Robots interface. Those pieces make it possible to inspect the input-to-target mapping separately from the real robot.</p>
+    <p>The repository does not establish the exact leader-arm hardware or a measured tracking error or latency for the complete link.</p>
   </section>
 
   <section class="container project-section">
-    <h2>System Architecture</h2>
+    <h2>System architecture</h2>
     <ul class="bullet-list">
-      <li>
-        <strong>Leader arm (custom):</strong> A 6-DOF desktop arm built from 3D-printed
-        links and low-cost servo motors. Potentiometers at each joint provide continuous
-        angle feedback, read by an ESP32 microcontroller at 100 Hz over I2C.
-      </li>
-      <li>
-        <strong>ESP32 firmware (C++):</strong> Reads raw ADC values, applies a calibration
-        map and low-pass filter, then publishes normalised joint angles to a ROS2 topic
-        via micro-ROS over serial USB.
-      </li>
-      <li>
-        <strong>ROS2 bridge (Python):</strong> Subscribes to the joint-angle topic,
-        applies the kinematic scaling transform between the two arms' link-length ratios,
-        and publishes scaled target positions to the UR5e driver node. A jitter-compensation
-        buffer smooths high-frequency noise before commands are dispatched.
-      </li>
-      <li>
-        <strong>UR5e driver:</strong> Uses the official <code>ur_robot_driver</code> ROS2
-        package with a real-time control interface. The bridge feeds scaled joint targets
-        at the robot's control frequency, keeping motion smooth and latency below
-        perceptual threshold.
-      </li>
+      <li><strong>Leader input:</strong> The GELLO agent maps measured leader joint positions into target angles using a calibration configuration.</li>
+      <li><strong>Simulation:</strong> The UR5e MuJoCo profile lets the mapping be inspected without commanding a physical robot.</li>
+      <li><strong>Robot interface:</strong> A separate Universal Robots back end is present in the source, but it does not by itself verify a successful physical test.</li>
     </ul>
   </section>
 
   <section class="container project-section">
-    <h2>Key Technical Challenges</h2>
-    <ul class="bullet-list">
-      <li><strong>Kinematic scaling:</strong> The leader and follower arms have different link lengths, so a direct joint-angle copy produces incorrect Cartesian trajectories. A per-joint scale factor derived from forward-kinematics analysis corrects the mapping.</li>
-      <li><strong>Latency and jitter:</strong> USB serial introduces variable latency. A sliding-window median filter and a command-dispatch throttle keep the UR5e motion smooth without introducing perceptible lag from the operator's perspective.</li>
-      <li><strong>Workspace limits:</strong> The UR5e's joint limits differ from the leader arm. Soft limit clamping on the bridge node prevents the follower from ever receiving an out-of-range command, avoiding protective stops.</li>
-    </ul>
+    <h2>Key technical challenges</h2>
+    <p>A calibration error can shift joint targets even when the operator poses the leader arm correctly. The project separates joint alignment and simulated tracking from open questions about the physical controller, latency and limits.</p>
   </section>
 
   <section class="container project-section">
     <h2>Media</h2>
     <div class="media-placeholder">
-      Demo video coming soon — currently finalising the ROS2 bridge tuning.
+      A demo video has not been published on this page.
     </div>
   </section>
 

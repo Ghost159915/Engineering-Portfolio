@@ -82,6 +82,17 @@
       <li>Development comparisons cover conditions such as blur, shadow, occlusion and markers near the frame edge.</li>
     </ol>
   </section>
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">Synthetic marker evaluation</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>Markers in the difficult synthetic test set</dt><dd>898</dd></div>
+      <div class="result-stat"><dt>Median corner error with edge fitting added to the same OpenCV baseline</dt><dd>0.36 → 0.09 px</dd></div>
+      <div class="result-stat"><dt>Final detection recall for both variants on that difficult set</dt><dd>78.4%</dd></div>
+    </dl>
+    <p>The test separates finding a marker from estimating where its four corners land. Adding an edge-fitting pass improved the median corner estimate for markers that were found, without improving how many markers were detected in this comparison.</p>
+    <p>These are synthetic-image results, not measured performance for a deployed camera or on a production line.</p>
+  </section>
+
   <section class="container project-section">
     <h2>Current status</h2>
     <p>The available results come from synthetic development sets and a small real-camera check. They are not final test-set or production performance figures.</p>

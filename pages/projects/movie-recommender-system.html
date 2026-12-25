@@ -59,59 +59,36 @@
 
   <section class="container project-section">
     <h2>Overview</h2>
-    <p>
-      The Movie Recommender System is a Python project that explores the core
-      techniques behind modern recommendation engines. Given a user's historical
-      film ratings, the system predicts which unrated films that user would enjoy
-      most and returns a ranked shortlist. The project is built for learning and
-      comparison: multiple algorithms are implemented from scratch or with minimal
-      library assistance, then evaluated head-to-head on the MovieLens dataset.
-    </p>
+    <p>The Python notebooks explore two starting points for movie recommendations: popular titles based on aggregate ratings, and films that viewers rated in similar ways. Both use the MovieLens small dataset.</p>
+  </section>
+
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">Notebook results and evaluation baseline</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>MovieLens ratings loaded in the saved notebook output</dt><dd>100,836</dd></div>
+      <div class="result-stat"><dt>Movie records loaded in the same run</dt><dd>9,742</dd></div>
+      <div class="result-stat"><dt>Default number of nearest films returned by the similarity function</dt><dd>10</dd></div>
+    </dl>
+    <p>The published notebooks build a popularity baseline and an item-to-item similarity model. The latter mean-centres ratings in a sparse matrix and uses cosine similarity to rank films related to a given title. Saved output shows example rankings.</p>
+    <p>The examples confirm the pipeline generates recommendations. The available notebooks do not substantiate a completed SVD comparison or held-out RMSE and ranking scores.</p>
   </section>
 
   <section class="container project-section">
-    <h2>Approaches Compared</h2>
+    <h2>Implemented approaches</h2>
     <ul class="bullet-list">
-      <li>
-        <strong>User-based collaborative filtering:</strong> Finds users with similar
-        rating histories using cosine similarity, then aggregates their ratings —
-        weighted by similarity score — to predict the target user's preferences.
-        Simple and interpretable, but struggles at scale as the user matrix grows.
-      </li>
-      <li>
-        <strong>Item-based collaborative filtering:</strong> Computes item–item
-        similarity from the transposed rating matrix. More stable than user-based
-        filtering because item relationships change slowly over time; also easier
-        to pre-compute and cache.
-      </li>
-      <li>
-        <strong>Matrix factorisation (SVD):</strong> Decomposes the sparse user–item
-        rating matrix into latent user and item factor vectors. Handles sparsity
-        better than neighbourhood methods and generalises to users with fewer ratings.
-        Implemented using truncated SVD via NumPy and compared against the
-        <code>surprise</code> library's SVD baseline.
-      </li>
+      <li><strong>Popularity baseline:</strong> Summarises rating counts and rating means to produce a non-personalised shortlist.</li>
+      <li><strong>Item similarity:</strong> Uses a sparse, mean-centred rating matrix and cosine similarity to surface neighbours of a selected movie.</li>
     </ul>
   </section>
 
   <section class="container project-section">
-    <h2>Evaluation</h2>
-    <p>
-      All models are evaluated on a held-out test split using RMSE (rating prediction
-      accuracy) and Precision@K / Recall@K (ranking quality for top-N recommendations).
-      A popularity baseline — always recommending the globally highest-rated films —
-      anchors the comparison and highlights the value of personalisation.
-    </p>
+    <h2>Evaluation plan</h2>
+    <p>A future held-out comparison could report RMSE for rating prediction and Precision@K or Recall@K for ranking. The saved example rankings are a functional demonstration, not those evaluation scores.</p>
   </section>
 
   <section class="container project-section">
-    <h2>Status &amp; Next Steps</h2>
-    <p>
-      Memory-based and SVD models are complete and benchmarked. The next phase
-      introduces a neural collaborative filtering model (embedding layers trained
-      with PyTorch) and explores content-based signals — genre, director, cast — to
-      handle the cold-start problem for new users with no rating history.
-    </p>
+    <h2>Status and next steps</h2>
+    <p>Popularity and item-to-item similarity are implemented in the notebooks. Matrix factorisation and a broader benchmark are not claimed as completed.</p>
   </section>
   <footer class="site-footer">
     <div class="container footer-grid">

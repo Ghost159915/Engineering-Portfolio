@@ -82,6 +82,17 @@
       <li>Check the result and place the solved cube in the target area. Simulated joint-fault trials exercise how the cell responds to interruptions.</li>
     </ol>
   </section>
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">Simulation benchmark</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>Successful simulated runs across the tested scenarios</dt><dd>220 / 220</dd></div>
+      <div class="result-stat"><dt>Mean solve time for the 60 no-fault simulation runs</dt><dd>84.9 s</dd></div>
+      <div class="result-stat"><dt>Closest simulated body-to-body clearance recorded across the runs</dt><dd>5.0 mm</dd></div>
+    </dl>
+    <p>The benchmark included 60 runs without a fault, 120 with one joint frozen, and 40 with repeated freezes and releases. The no-fault runs averaged 20.2 face turns. The controller completed the routine against two mock UR controllers as a separate software check.</p>
+    <p>The benchmark and clearance figures describe this simulated cell and its test scenarios. The driver was not verified on URSim or physical UR5e arms.</p>
+  </section>
+
   <section class="container project-section">
     <h2>Current status</h2>
     <p>Simulation trials and mock-controller checks do not establish operation on physical arms. Hardware performance is not verified.</p>

@@ -82,6 +82,16 @@
       <li>Replay tests compare an open loop with tool feedback and independent scene verification. The agent should only report completion once it sees the goal hold.</li>
     </ol>
   </section>
+  <section class="container project-section project-results" aria-labelledby="project-results-heading">
+    <h2 id="project-results-heading">Simulation results</h2>
+    <dl class="result-stats">
+      <div class="result-stat"><dt>Tests reported passing on the Mac for version 0.5.0, with one skipped</dt><dd>196</dd></div>
+      <div class="result-stat"><dt>Saved camera-verified benchmark tasks replayed with unchanged outcomes after a reach-check update</dt><dd>1,135</dd></div>
+    </dl>
+    <p>The planner selects a skill; separate code controls grasping, placement and camera checks. The reach check rejects moves whose target height is outside the simulated arm&#x27;s limits. A tall stack can trigger a request to move its base before attempting the task.</p>
+    <p>The replay count is a regression check, not an overall success rate. These results are from simulation; they do not establish hardware performance or full swept-path collision safety.</p>
+  </section>
+
   <section class="container project-section">
     <h2>Current status</h2>
     <p>The published description covers simulation only. The replay illustrates a test case, not performance or safety validation on a physical UR5e.</p>
