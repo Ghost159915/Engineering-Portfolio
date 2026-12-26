@@ -38,7 +38,7 @@
       <div>
         <p class="eyebrow">Featured Project</p>
         <h1 class="project-title">Teleoperation</h1>
-        <p class="project-subtitle">An ongoing project to map a leader arm’s joint movements to a UR5e, using the GELLO framework.</p>
+        <p class="project-subtitle">An ongoing project to map a leader arm’s joint movements to a UR5e, with an ESP32 mini-controller build and a separate GELLO-based prototype.</p>
       </div>
       <div class="project-meta">
         <div class="meta-card">
@@ -51,7 +51,7 @@
         </div>
         <div class="meta-card">
           <span>Stack</span>
-          <strong>Python, GELLO, MuJoCo</strong>
+          <strong>ESP32, Python, GELLO, MuJoCo</strong>
         </div>
       </div>
     </div>
@@ -59,7 +59,7 @@
 
   <section class="container project-section">
     <h2>Overview</h2>
-    <p>The aim is to let an operator move a smaller leader arm by hand and have a UR5e follow. The public implementation is a GELLO-based prototype with a simulated UR5e and a separate real-robot interface.</p>
+    <p>The aim is to let an operator move a smaller leader arm by hand and have a UR5e follow. I built an ESP32-based mini-controller separately from the public GELLO-based prototype. The public repository includes a simulated UR5e and a real-robot interface.</p>
   </section>
 
   <section class="container project-section project-results" aria-labelledby="project-results-heading">
@@ -69,11 +69,11 @@
       <div class="result-stat"><dt>Configured simulator update rate, not measured end-to-end latency</dt><dd>250 Hz</dd></div>
     </dl>
     <p>The public code adapts the GELLO teleoperation framework. It includes a leader-arm agent, joint-offset calibration tooling, a MuJoCo simulation profile and a Universal Robots interface. Those pieces make it possible to inspect the input-to-target mapping separately from the real robot.</p>
-    <p>The repository does not establish the exact leader-arm hardware or a measured tracking error or latency for the complete link.</p>
+    <p>The repository does not document the separate ESP32 build or report measured tracking error or latency for the complete link.</p>
   </section>
 
   <section class="container project-section">
-    <h2>System architecture</h2>
+    <h2>GELLO prototype architecture</h2>
     <ul class="bullet-list">
       <li><strong>Leader input:</strong> The GELLO agent maps measured leader joint positions into target angles using a calibration configuration.</li>
       <li><strong>Simulation:</strong> The UR5e MuJoCo profile lets the mapping be inspected without commanding a physical robot.</li>
